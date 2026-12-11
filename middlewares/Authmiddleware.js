@@ -1,39 +1,32 @@
-const jwt=require('jsonwebtoken');
-const { model } = require('mongoose');
+const jwt = require('jsonwebtoken');
 
-
-const middleware=(req,res,next)=>{
-    let auth=req.headers.authorization
-    if(!auth){
-        res.status(401).send({"message":"Unauthorized User"})
+const middleware = (req, res, next) => {
+    const auth = req.headers.authorization;
+    if (!auth || typeof auth !== 'string') {
+        return res.status(401).json({ message: 'Unauthorized User' });
     }
-    else{
-        let token=auth.split(" ")[1];
-        if(!token){
-            res.status(401).send({"message":"Unauthorized User"})
+
+    const parts = auth.trim().split(/\s+/);
+    if (parts.length !== 2 || parts[0].toLowerCase() !== 'bearer' || !parts[1]) {
+        return res.status(401).json({ message: 'Unauthorized User' });
+    }
+
+    const token = parts[1];
+    jwt.verify(token, process.env.secret_key, (err, decoded) => {
+        if (err || !decoded) {
+            return res.status(401).json({ message: 'Invalid Token' });
         }
-        else{
-            jwt.verify(token,process.env.secret_key,(err,success)=>{
-                if(success){
-                    req.user=success;
-                    console.log(success)
-                    next()
-                }
-                else{
-                    res.status(401).send({"Message":"Invalid Token"})
-                }
-            })
-        }
-    }
-}
 
-const adminMiddleware=(req,res,next)=>{
-    if(req.user.role!="admin"){
-        res.status(401).send("Only Admins are allowed")
-    }
-    else{
-        next()
-    }
-}
+        req.user = decoded;
+        return next();
+    });
+};
 
-module.exports={middleware,adminMiddleware};
+const adminMiddleware = (req, res, next) => {
+    if (!req.user || req.user.role !== 'admin') {
+        return res.status(403).json({ message: 'Only Admins are allowed' });
+    }
+    return next();
+};
+
+module.exports = { middleware, adminMiddleware };
