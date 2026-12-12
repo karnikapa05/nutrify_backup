@@ -1,7 +1,7 @@
 
 # Ignore node modules
 node_modules/
-frontend/node_modules/
+
 
 # Ignore environment files
 .env
@@ -12,6 +12,4 @@ frontend/.env.*
 # Ignore logs
 *.log
 
-# Ignore generated files
-dist/
-frontend/dist/
+
