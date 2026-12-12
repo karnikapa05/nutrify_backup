@@ -1,0 +1,280 @@
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  inline-size: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: 1.25rem 0.9rem;
+  background: var(--bg-obsidian);
+  border-inline-end: 1px solid var(--border-subtle);
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100dvb;
+  z-index: 40;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem;
+}
+
+.sidebar-brand-icon {
+  inline-size: 38px;
+  block-size: 38px;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1.1;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.sidebar-close-btn {
+  display: none;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sidebar-nav {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.sidebar-link,
+.sidebar-auth-action {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.sidebar-link:hover,
+.sidebar-auth-action:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.sidebar-link-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.sidebar-link.is-active {
+  color: var(--accent-orange);
+  font-weight: 700;
+  background: rgba(255, 115, 0, 0.09);
+}
+
+.sidebar-link.is-active .sidebar-link-icon {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  color: var(--text-on-accent);
+  box-shadow: 0 4px 14px rgba(255, 115, 0, 0.4);
+}
+
+.sidebar-link-label {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-link-badge {
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-orange);
+  color: var(--text-on-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.sidebar-daily-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 115, 0, 0.28);
+  color: var(--accent-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sidebar-footer {
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.sidebar-auth-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-logout-action:hover {
+  color: var(--status-error);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .app-sidebar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-smooth);
+    inline-size: 250px;
+    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: grid;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (max-width: 720px) {
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 32;
+    min-block-size: 64px;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(90deg, #f5a623, #ff851b);
+    color: var(--text-on-accent);
+    border-start-start-radius: 20px;
+    border-start-end-radius: 20px;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-bottom-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.3rem;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(18, 13, 8, 0.75);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .mobile-bottom-link.is-active {
+    color: #0b0805;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .mobile-bottom-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mobile-bottom-badge {
+    position: absolute;
+    inset-block-start: -5px;
+    inset-inline-end: -8px;
+    min-inline-size: 17px;
+    block-size: 17px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    background: #120d08;
+    color: var(--accent-gold);
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+}

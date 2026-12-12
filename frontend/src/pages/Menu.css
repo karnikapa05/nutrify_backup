@@ -1,0 +1,114 @@
+.menu-body-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  flex: 1 1 auto;
+}
+
+.menu-main-column {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.menu-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-page-title {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+  font-weight: 800;
+}
+
+.menu-page-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-block-start: 0.25rem;
+}
+
+.menu-sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.8rem;
+  min-block-size: 42px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.sort-icon {
+  color: var(--accent-gold);
+}
+
+.menu-sort-select {
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.menu-sort-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.menu-results-count {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.menu-food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 1.15rem;
+}
+
+.menu-auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 3rem 1.5rem;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+}
+
+.menu-lock-icon {
+  color: var(--accent-gold);
+}
+
+.menu-auth-card p {
+  max-inline-size: 50ch;
+  color: var(--text-secondary);
+}
+
+.menu-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .menu-body-layout {
+    padding: 1rem;
+  }
+
+  .menu-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+}

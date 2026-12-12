@@ -1,0 +1,230 @@
+.food-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-warm);
+  box-shadow: var(--shadow-card);
+}
+
+.food-card-media-link {
+  display: block;
+  padding: 0.65rem 0.65rem 0;
+}
+
+.food-card-image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface-elevated);
+}
+
+.food-card-image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.food-card:hover .food-card-image {
+  transform: scale(1.05);
+}
+
+.food-diet-badge {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 10, 8, 0.82);
+  backdrop-filter: blur(6px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.diet-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+}
+
+.food-diet-badge.is-veg .diet-dot {
+  background: var(--status-veg);
+}
+
+.food-diet-badge.is-nonveg .diet-dot {
+  background: var(--status-nonveg);
+}
+
+.food-highlight-badge {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  color: var(--text-on-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.food-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.55rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+}
+
+.food-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.food-category-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+}
+
+.food-serving-pill {
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.food-card-title-link:hover .food-card-title {
+  color: var(--accent-amber);
+}
+
+.food-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  line-clamp: 1;
+  overflow: clip;
+  transition: color var(--transition-fast);
+}
+
+.food-card-macros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.macro-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.macro-stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.macro-stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.macro-stat-value.is-cal {
+  color: var(--accent-amber);
+}
+
+.food-card-err {
+  font-size: 0.74rem;
+  color: var(--status-error);
+}
+
+.food-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+}
+
+.food-details-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.food-details-link:hover {
+  color: var(--accent-gold);
+}
+
+.food-track-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-block-size: 36px;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--accent-soft);
+  color: var(--accent-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.food-track-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  border-color: transparent;
+  color: var(--text-on-accent);
+}
+
+.food-track-btn.is-logged {
+  background: var(--status-success-bg);
+  border-color: var(--status-success);
+  color: var(--status-success);
+}
+
+.food-track-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}

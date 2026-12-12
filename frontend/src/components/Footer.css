@@ -1,0 +1,80 @@
+.app-footer {
+  margin-block-start: auto;
+  padding: 1.5rem;
+  border-block-start: 1px solid var(--border-subtle);
+  background: rgba(11, 10, 9, 0.9);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-brand-icon {
+  inline-size: 34px;
+  block-size: 34px;
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.footer-brand-tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--accent-orange);
+}
+
+.footer-meta {
+  text-align: end;
+}
+
+.footer-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-copy {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-block-start: 0.2rem;
+}
+
+@media (max-width: 768px) {
+  .app-footer {
+    padding-block-end: 5.5rem;
+  }
+
+  .footer-meta {
+    text-align: start;
+  }
+}

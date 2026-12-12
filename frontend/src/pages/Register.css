@@ -1,0 +1,63 @@
+.register-page {
+  min-block-size: 100dvb;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.register-card {
+  inline-size: min(100%, 540px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.95rem;
+}
+
+.register-span-2 {
+  grid-column: span 2;
+}
+
+.register-select {
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.register-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@media (max-width: 560px) {
+  .register-card {
+    padding: 1.35rem;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-span-2 {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,323 @@
+.nutrition-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  inline-size: 325px;
+  flex-shrink: 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  align-self: flex-start;
+  position: sticky;
+  inset-block-start: calc(var(--navbar-height) + 1rem);
+}
+
+.nutrition-panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.nutrition-panel-eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.nutrition-panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nutrition-goal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--accent-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nutrition-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  padding: 1.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border-subtle);
+}
+
+.nutrition-empty-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-gold);
+}
+
+.nutrition-empty-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.nutrition-empty-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.nutrition-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 0.4rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  color: var(--text-on-accent);
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.goal-editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-warm);
+}
+
+.goal-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+.goal-editor-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.goal-editor-grid input {
+  inline-size: 100%;
+  min-block-size: 34px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.goal-save-btn {
+  min-block-size: 36px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+  color: var(--text-on-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.calorie-ring-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.65rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.calorie-ring-svg {
+  inline-size: 126px;
+  block-size: 126px;
+  transform: rotate(-90deg);
+}
+
+.calorie-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 10;
+}
+
+.calorie-ring-fill {
+  fill: none;
+  stroke: var(--accent-orange);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms ease;
+}
+
+.calorie-ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.ring-flame {
+  color: var(--accent-gold);
+  margin-block-end: 0.1rem;
+}
+
+.calorie-ring-center strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.calorie-ring-center span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.panel-macro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.panel-macro-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.panel-macro-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.panel-progress-track {
+  block-size: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.panel-progress-fill {
+  block-size: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 400ms ease;
+}
+
+.panel-progress-fill.is-protein {
+  background: linear-gradient(90deg, #ff9f1c, #ff7300);
+}
+
+.panel-progress-fill.is-carbs {
+  background: linear-gradient(90deg, #f5a623, #ffd166);
+}
+
+.panel-progress-fill.is-fats {
+  background: linear-gradient(90deg, #38d399, #10b981);
+}
+
+.panel-today-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.panel-today-header h3 {
+  font-size: 0.94rem;
+}
+
+.panel-history-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.panel-loading-copy,
+.panel-empty-copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.panel-tracked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-block-size: 230px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.panel-tracked-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.panel-tracked-thumb {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.panel-tracked-info {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-tracked-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-tracked-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.panel-tracked-cal {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+  white-space: nowrap;
+}
+
+@media (max-width: 1220px) {
+  .nutrition-panel {
+    display: none;
+  }
+}

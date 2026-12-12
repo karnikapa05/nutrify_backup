@@ -1,0 +1,99 @@
+.category-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.category-chips-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.25rem;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 42px;
+  padding: 0.3rem 1rem 0.3rem 0.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.category-pill:hover {
+  transform: translateY(-1px);
+  color: var(--text-primary);
+  border-color: var(--border-warm);
+}
+
+.category-pill-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-gold);
+}
+
+.category-pill.is-active {
+  background: linear-gradient(135deg, var(--accent-orange), #e55f00);
+  border-color: transparent;
+  color: #fffaf3;
+  box-shadow: 0 6px 18px rgba(255, 115, 0, 0.34);
+}
+
+.category-pill.is-active .category-pill-avatar {
+  background: rgba(18, 13, 8, 0.28);
+  color: #fffaf3;
+}
+
+.food-type-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.food-type-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.25rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.food-type-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-warm);
+}
+
+.food-type-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-orange);
+  color: var(--accent-amber);
+}
+
+.veg-icon {
+  color: var(--status-veg);
+}
