@@ -1,5 +1,10 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:3000/api';
+const RAW_API_URL = (
+  import.meta.env.VITE_API_URL || 'https://nutrify-backup-3.onrender.com'
+).replace(/\/+$/, '');
+
+export const API_BASE_URL = RAW_API_URL.endsWith('/api')
+  ? RAW_API_URL
+  : `${RAW_API_URL}/api`;
 
 const TOKEN_KEY = 'nutrify_token';
 
@@ -15,7 +20,7 @@ export function setStoredToken(token) {
   }
 }
 
-async function request(path, { method = 'GET', body, token, timeoutMs = 10000 } = {}) {
+async function request(path, { method = 'GET', body, token, timeoutMs = 30000 } = {}) {
   const controller = new AbortController();
   const timerId = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -74,7 +79,6 @@ export async function loginUser({ email, password }) {
   const data = await request('/users/login', {
     method: 'POST',
     body: { email, password },
-    timeoutMs: 8000,
   });
 
   const token = data?.Token || data?.token;

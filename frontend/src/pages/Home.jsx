@@ -71,7 +71,7 @@ export default function Home() {
           setError('Your session expired. Please sign in again.');
         } else {
           setError(
-            err.message || 'Unable to connect to the Nutrify backend on port 3000.'
+            err.message || 'Unable to connect to the Nutrify backend.'
           );
         }
       } finally {
